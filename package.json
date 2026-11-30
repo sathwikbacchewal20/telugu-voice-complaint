@@ -1,0 +1,1 @@
+{"name":"telugu-voice-complaint","version":"1.0.0","private":true,"type":"module","description":"Voice-first Telugu complaint, RTI and consumer notice drafting, powered by Wispr Flow","scripts":{"start":"node server/index.js"},"engines":{"node":">=18"},"license":"MIT","dependencies":{"dotenv":"^16.4.5","express":"^4.19.2"}}
