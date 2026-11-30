@@ -12,6 +12,16 @@ npm start
 
 Open `http://localhost:3000` in a modern browser. Microphone access requires `localhost` or HTTPS. Put a transcription provider key in the local `.env` file as `TRANSCRIPTION_API_KEY`, then restart the app to enable live speech. Without API keys, language detection, fact extraction, drafting, and explanations use local rule-based/mock services; typing, the six demo cases, and PDF downloads still work.
 
+## Run with Docker
+
+Install Docker Desktop (or Docker Engine with the Compose plugin), then run this from the project directory:
+
+```sh
+docker compose up --build
+```
+
+Open `http://localhost:3000`. Press `Ctrl+C` to stop the app, or run `docker compose down` to remove its container. Docker Compose reads an optional `.env` file for service settings; copy `.env.example` to `.env` and add your API keys to enable live transcription or LLM features. The `.env` file is excluded from both the Docker build context and Git.
+
 ## Optional live services
 
 - **Multilingual transcription:** Set `TRANSCRIPTION_PROVIDER=deepgram` and `DEEPGRAM_API_KEY` (or use `TRANSCRIPTION_API_KEY`) to use Deepgram Nova-3 multilingual transcription. The app hints Telugu, Hindi, and English and asks Deepgram to detect the language. To use OpenAI Whisper instead, set `TRANSCRIPTION_PROVIDER=openai` and `TRANSCRIPTION_API_KEY`. For example, Groq's Whisper endpoint is `https://api.groq.com/openai/v1/audio/transcriptions`; use the model name currently enabled for your Groq account.
